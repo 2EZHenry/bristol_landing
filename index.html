@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Bristol ARCHIDEX Landing Page Preview</title>
+		<!--
+  WordPress usage:
+  1. Replace the example.com links with final campaign URLs.
+  2. If your WordPress media library changes asset paths, replace the src values accordingly.
+-->
+		<style>
+			@import url("https://fonts.googleapis.com/css2?family=Bad+Script&display=swap");
+
+			@font-face {
+				font-family: "Graphik";
+				src: url("lp-assets/Graphik Family 2018-20260630T153514Z-3-001/Graphik Family 2018/graphik/Graphik-Regular.otf")
+					format("opentype");
+				font-style: normal;
+				font-weight: 400;
+				font-display: swap;
+			}
+
+			@font-face {
+				font-family: "Graphik";
+				src: url("lp-assets/Graphik Family 2018-20260630T153514Z-3-001/Graphik Family 2018/graphik/Graphik-Medium.otf")
+					format("opentype");
+				font-style: normal;
+				font-weight: 500;
+				font-display: swap;
+			}
+
+			@font-face {
+				font-family: "Graphik";
+				src: url("lp-assets/Graphik Family 2018-20260630T153514Z-3-001/Graphik Family 2018/graphik/Graphik-Semibold.otf")
+					format("opentype");
+				font-style: normal;
+				font-weight: 600;
+				font-display: swap;
+			}
+
+			@font-face {
+				font-family: "Graphik";
+				src: url("lp-assets/Graphik Family 2018-20260630T153514Z-3-001/Graphik Family 2018/graphik/Graphik-Bold.otf")
+					format("opentype");
+				font-style: normal;
+				font-weight: 700;
+				font-display: swap;
+			}
+
+			@font-face {
+				font-family: "Graphik";
+				src: url("lp-assets/Graphik Family 2018-20260630T153514Z-3-001/Graphik Family 2018/graphik/Graphik-Black.otf")
+					format("opentype");
+				font-style: normal;
+				font-weight: 800;
+				font-display: swap;
+			}
+
+			body {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			.bristol-logo {
+				width: 120px !important;
+			}
+
+			.archidex-logo {
+				height: 40px !important;
+			}
+
+			.bristol-archidex-campaign,
+			.bristol-archidex-campaign * {
+				box-sizing: border-box;
+			}
+
+			.bristol-archidex-campaign {
+				--bac-ink: #48545f;
+				--bac-ink-soft: #6e7983;
+				--bac-green: #8ac63f;
+				--bac-pink: #ec1585;
+				--bac-panel: #f5f5f2;
+				--bac-line: rgba(72, 84, 95, 0.16);
+				--bac-shadow: 0 10px 28px rgba(72, 84, 95, 0.12);
+				width: 100%;
+				color: var(--bac-ink);
+				font-family: "Graphik", Arial, sans-serif;
+				background: #ffffff;
+			}
+
+			.bristol-archidex-campaign img {
+				display: block;
+				max-width: 100%;
+			}
+
+			.bristol-archidex-campaign a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.bristol-archidex-campaign .bac-top-band {
+				width: 100%;
+				background: linear-gradient(
+						180deg,
+						#dcdcdc 0%,
+						#e8ebee 30%,
+						rgba(232, 235, 238, 0) 80%
+					),
+					#ffffff;
+			}
+
+			.container {
+				width: min(100%, 1400px);
+			}
+
+			.spacer {
+				padding: 40px 0;
+			}
+
+			.bristol-archidex-campaign .container {
+				margin: 0 auto;
+				padding: 0 18px 40px;
+			}
+
+			.bristol-archidex-campaign .bac-hero-inner.container {
+				padding: 0 24px 0;
+				background: transparent;
+			}
+
+			.bristol-archidex-campaign .bac-body {
+				padding: 0 18px 40px;
+			}
+
+			.bristol-archidex-campaign .bac-header {
+				display: flex;
+				align-items: flex-end;
+				gap: 18px;
+				margin-bottom: 18px;
+			}
+
+			.bristol-archidex-campaign .bac-hero {
+				position: relative;
+				overflow: hidden;
+				min-height: 308px;
+			}
+
+			.bristol-archidex-campaign .bac-hero-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+				align-items: start;
+				gap: 10px;
+			}
+
+			.bristol-archidex-campaign .bac-hero-copy {
+				position: relative;
+				z-index: 2;
+				padding-top: 4px;
+			}
+
+			.bristol-archidex-campaign .bac-title {
+				margin: 40px 0;
+				font-size: 45px;
+				font-weight: 600;
+				line-height: 1.15;
+				text-transform: uppercase;
+				color: var(--bac-ink);
+				letter-spacing: -2px;
+				word-spacing: 8px;
+			}
+
+			.bristol-archidex-campaign .bac-title .bac-green {
+				color: var(--bac-green);
+			}
+
+			.bristol-archidex-campaign .bac-title .bac-pink {
+				color: var(--bac-pink);
+			}
+
+			.bristol-archidex-campaign .bac-bullets {
+				margin: 22px 0 0;
+				padding: 0;
+				list-style: none;
+				width: 500px;
+			}
+
+			.bristol-archidex-campaign .bac-bullets li {
+				display: flex;
+				align-items: flex-start;
+				gap: 10px;
+				margin-bottom: 12px;
+				color: var(--bac-ink);
+				font-size: 16px;
+				line-height: 1.35;
+			}
+
+			.bristol-archidex-campaign .bac-bullets li::before {
+				content: "";
+				display: block;
+				width: 20px;
+				height: 20px;
+				margin-top: 1px;
+				flex: 0 0 20px;
+				background: url("lp-assets/check.png") center / contain no-repeat;
+			}
+
+			.bristol-archidex-campaign .bac-hero-art {
+				position: relative;
+			}
+
+			.bristol-archidex-campaign .bac-hero-art img {
+				position: absolute;
+				right: 0;
+				top: 0;
+				width: 120%;
+				max-width: none;
+			}
+
+			.bristol-archidex-campaign .bac-event-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-top: 20px;
+				margin-bottom: 40px;
+			}
+
+			.bristol-archidex-campaign .bac-event {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 12px 8px 8px;
+				position: relative;
+			}
+
+			.bristol-archidex-campaign .v-divider {
+				width: 2px;
+				height: 50px;
+				background: rgba(72, 84, 95, 0.6);
+			}
+
+			.bristol-archidex-campaign .bac-event-icon {
+				width: 40px;
+				height: 40px;
+				flex: 0 0 40px;
+				object-fit: contain;
+			}
+
+			.bristol-archidex-campaign .bac-event-text {
+				font-size: 22px;
+				font-weight: 500;
+				margin-bottom: 4px;
+				color: var(--bac-ink);
+			}
+
+			.bristol-archidex-campaign .bac-register {
+				text-align: center;
+				margin-top: 8px;
+				margin-bottom: 8px;
+			}
+
+			.bristol-archidex-campaign .bac-button {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 6px 20px 10px 20px;
+				border-radius: 8px;
+				border: 0;
+				background: var(--bac-green);
+				color: #ffffff;
+				font-size: 20px;
+				font-weight: 500;
+				text-transform: uppercase;
+			}
+
+			.bristol-archidex-campaign .bac-button:hover,
+			.bristol-archidex-campaign .bac-button:focus-visible {
+				filter: brightness(0.96);
+			}
+
+			.bristol-archidex-campaign .bac-button:focus-visible {
+				outline: 2px solid var(--bac-ink);
+				outline-offset: 3px;
+			}
+
+			.bristol-archidex-campaign .bac-video {
+				position: relative;
+				height: 400px;
+				border-radius: 22px;
+				background: linear-gradient(180deg, #777777 0%, #747474 100%);
+				box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+			}
+
+			.bristol-archidex-campaign .bac-video::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: 22px;
+				background: linear-gradient(
+					180deg,
+					rgba(255, 255, 255, 0.05),
+					rgba(255, 255, 255, 0)
+				);
+			}
+
+			.bristol-archidex-campaign .bac-play {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				width: 98px;
+				height: 60px;
+				border-radius: 14px;
+				background: #ff0000;
+				box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
+			}
+
+			.bristol-archidex-campaign .bac-play::before {
+				content: "";
+				position: absolute;
+				left: 40px;
+				top: 17px;
+				border-top: 13px solid transparent;
+				border-bottom: 13px solid transparent;
+				border-left: 22px solid #ffffff;
+			}
+
+			.bristol-archidex-campaign .bac-video-link {
+				position: absolute;
+				inset: 0;
+				border-radius: 22px;
+			}
+
+			.bristol-archidex-campaign .bac-section-title {
+				font-size: 30px;
+				font-weight: 500;
+				line-height: 1;
+				text-align: center;
+				text-transform: uppercase;
+				color: var(--bac-ink);
+				margin-top: 0px;
+				margin-bottom: 40px;
+			}
+
+			.bristol-archidex-campaign .bac-industry-grid {
+				display: grid;
+				grid-template-columns: repeat(5, minmax(0, 1fr));
+				row-gap: 30px;
+			}
+
+			.bristol-archidex-campaign .bac-industry {
+				position: relative;
+				text-align: center;
+				padding: 0 8px;
+			}
+
+			.bristol-archidex-campaign .bac-industry::after {
+				content: "";
+				position: absolute;
+				top: 5px;
+				right: 0;
+				width: 1px;
+				height: 54px;
+				background: rgba(72, 84, 95, 0.28);
+				transform: rotate(12deg);
+				transform-origin: top;
+			}
+
+			.bristol-archidex-campaign .bac-industry:nth-child(5)::after,
+			.bristol-archidex-campaign .bac-industry:nth-child(10)::after {
+				display: none;
+			}
+
+			.bristol-archidex-campaign .bac-industry img {
+				width: 50px;
+				height: 50px;
+				margin: 0 auto 10px;
+				object-fit: contain;
+			}
+
+			.bristol-archidex-campaign .bac-industry span {
+				display: block;
+				font-size: 14px;
+				font-weight: 400;
+				line-height: 1.05;
+				text-transform: uppercase;
+				color: var(--bac-ink);
+			}
+
+			.bristol-archidex-campaign .bac-why {
+				display: grid;
+				grid-template-columns: 60% 40%;
+				gap: 16px;
+				align-items: center;
+				padding-top: 8px;
+			}
+
+			.bristol-archidex-campaign .bac-why-left {
+				padding-right: 30px;
+			}
+			.bristol-archidex-campaign .bac-why h2 {
+				margin: 0 0 14px;
+				font-size: 40px;
+				font-weight: 500;
+				text-transform: uppercase;
+				color: var(--bac-ink);
+			}
+
+			.bristol-archidex-campaign .bac-why p {
+				margin: 0 0 40px;
+				color: var(--bac-ink);
+				font-size: 16px;
+				line-height: 1.52;
+			}
+
+			.bristol-archidex-campaign .bac-feature-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 20px;
+				margin: 18px 0 16px;
+				padding-right: 40px;
+			}
+
+			.bristol-archidex-campaign .bac-feature {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				min-height: 62px;
+				padding: 20px 20px;
+				border-radius: 18px;
+				background: #ffffff;
+				box-shadow: var(--bac-shadow);
+			}
+
+			.bristol-archidex-campaign .bac-feature img {
+				width: 50px;
+				height: 50px;
+				object-fit: contain;
+				flex: 0 0 50px;
+			}
+
+			.bristol-archidex-campaign .bac-feature span {
+				font-size: 18px;
+				color: var(--bac-ink);
+			}
+
+			.bristol-archidex-campaign .bac-explore {
+				margin-top: 6px;
+			}
+
+			.bristol-archidex-campaign .bac-explore .bac-button-visit {
+				min-width: 200px;
+				margin-top: 16px;
+			}
+			.bristol-archidex-campaign .bac-building {
+				align-self: stretch;
+				display: flex;
+				align-items: center;
+				overflow: hidden;
+			}
+
+			.bristol-archidex-campaign .bac-building img {
+				width: 112%;
+				max-width: none;
+				margin-left: -18px;
+			}
+
+			.bristol-archidex-campaign .bac-solutions {
+			}
+
+			.bristol-archidex-campaign .bac-solutions-grid {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 18px;
+			}
+
+			.bristol-archidex-campaign .bac-card {
+				overflow: hidden;
+				border-radius: 18px;
+				background: #f7f7f5;
+			}
+
+			.bristol-archidex-campaign .bac-card-media {
+				position: relative;
+				aspect-ratio: 0.78 / 1;
+				overflow: hidden;
+			}
+
+			.bristol-archidex-campaign .bac-card-media img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.bristol-archidex-campaign .bac-card-media::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					180deg,
+					rgba(255, 255, 255, 0) 28%,
+					rgba(0, 0, 0, 0.16) 100%
+				);
+			}
+
+			.bristol-archidex-campaign .bac-card-title {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				z-index: 1;
+				text-align: center;
+				color: #ffffff;
+				font-size: 30px;
+				font-weight: 500;
+				line-height: 0.95;
+				text-transform: uppercase;
+				text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+			}
+
+			.bristol-archidex-campaign .bac-card-copy {
+				padding: 12px 14px 14px;
+				color: var(--bac-ink);
+				font-size: 16px;
+			}
+
+			.bristol-archidex-campaign .bac-card-copy div {
+				margin-bottom: 2px;
+			}
+
+			.bristol-archidex-campaign .bac-cta {
+				position: relative;
+				display: flex;
+				align-items: stretch;
+				min-height: 280px;
+				overflow: hidden;
+				border-radius: 26px;
+				background: #edf1ec;
+			}
+
+			.bristol-archidex-campaign .bac-cta-copy {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-start;
+				width: 80%;
+				padding: 42px 30px 30px 30px;
+				background: linear-gradient(
+					90deg,
+					rgba(246, 248, 243, 0.98) 0%,
+					rgba(246, 248, 243, 0.98) 30%,
+					rgba(246, 248, 243, 0.9) 40%,
+					rgba(246, 248, 243, 0.68) 70%,
+					rgba(246, 248, 243, 0) 100%
+				);
+			}
+
+			.bristol-archidex-campaign .bac-cta-title {
+				margin: 0 0 14px;
+				font-size: 45px;
+				font-weight: 300;
+				line-height: 54px;
+				text-transform: uppercase;
+				color: var(--bac-ink-soft);
+			}
+
+			.bristol-archidex-campaign .bac-cta-title strong {
+				color: var(--bac-green);
+				font-weight: 500;
+			}
+
+			.bristol-archidex-campaign .bac-cta-copy p {
+				margin: 0 0 18px;
+				color: var(--bac-ink);
+				font-size: 16px;
+				line-height: 1.48;
+				width: 50%;
+			}
+
+			.bristol-archidex-campaign .bac-cta-copy p .bac-green {
+				color: var(--bac-green);
+				font-weight: 700;
+			}
+
+			.bristol-archidex-campaign .bac-cta-copy p strong {
+				font-weight: 700;
+			}
+
+			.bristol-archidex-campaign .bac-cta-button {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				width: 200px;
+			}
+
+			.bristol-archidex-campaign .bac-cta-art {
+				position: absolute;
+				inset: 0;
+				z-index: 0;
+				background: linear-gradient(
+					90deg,
+					rgba(255, 255, 255, 0.22),
+					rgba(255, 255, 255, 0)
+				);
+			}
+
+			.bristol-archidex-campaign .bac-cta-art img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.bristol-archidex-campaign .bac-signoff {
+				margin: 40px 20% 40px;
+				text-align: center;
+				color: var(--bac-ink-soft);
+				font-family: "Bad Script", cursive;
+				font-size: 24px;
+				line-height: 1.25;
+			}
+
+			.bristol-archidex-campaign .bac-socials {
+				display: flex;
+				justify-content: center;
+				gap: 24px;
+			}
+
+			.bristol-archidex-campaign .bac-socials a {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+			}
+
+			.bristol-archidex-campaign .bac-socials img {
+				width: 40px;
+				height: 40px;
+			}
+
+			@media (max-width: 760px) {
+				.bristol-archidex-campaign .container {
+					padding: 20px 14px 34px;
+				}
+
+				.bristol-archidex-campaign .bac-hero-inner.container {
+					padding: 20px 14px 0;
+				}
+				.bristol-archidex-campaign .bac-header {
+					gap: 12px;
+				}
+
+				.bristol-archidex-campaign .bac-header img:first-child {
+					width: 58px;
+				}
+
+				.bristol-archidex-campaign .bac-header img:last-child {
+					width: 150px;
+					margin-top: 8px;
+				}
+
+				.bristol-archidex-campaign .bac-hero-grid,
+				.bristol-archidex-campaign .bac-why {
+					grid-template-columns: 1fr;
+				}
+
+				.bristol-archidex-campaign .bac-hero {
+					min-height: 0;
+				}
+
+				.bristol-archidex-campaign .bac-title {
+					font-size: 2.8rem;
+				}
+
+				.bristol-archidex-campaign .bac-hero-art {
+					height: auto;
+					min-height: 180px;
+					margin-top: 8px;
+				}
+
+				.bristol-archidex-campaign .bac-hero-art img {
+					position: static;
+					width: 100%;
+				}
+
+				.bristol-archidex-campaign .bac-event-row {
+					grid-template-columns: 1fr;
+					gap: 8px;
+				}
+
+				.bristol-archidex-campaign .bac-event {
+					padding: 8px 0;
+				}
+
+				.bristol-archidex-campaign .bac-event + .bac-event::before {
+					display: none;
+				}
+
+				.bristol-archidex-campaign .bac-event-text {
+					font-size: 1.18rem;
+				}
+
+				.bristol-archidex-campaign .bac-video {
+					height: 190px;
+				}
+
+				.bristol-archidex-campaign .bac-industry-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					row-gap: 16px;
+				}
+
+				.bristol-archidex-campaign .bac-industry::after {
+					display: none;
+				}
+
+				.bristol-archidex-campaign .bac-feature-grid,
+				.bristol-archidex-campaign .bac-solutions-grid {
+					grid-template-columns: 1fr 1fr;
+				}
+
+				.bristol-archidex-campaign .bac-building img {
+					width: 100%;
+					margin-left: 0;
+				}
+
+				.bristol-archidex-campaign .bac-cta-copy {
+					width: 100%;
+					padding: 28px 22px 24px;
+					background: linear-gradient(
+						180deg,
+						rgba(246, 248, 243, 0.98) 0%,
+						rgba(246, 248, 243, 0.9) 100%
+					);
+				}
+
+				.bristol-archidex-campaign .bac-cta-title {
+					font-size: 2.45rem;
+				}
+
+				.bristol-archidex-campaign .bac-cta-art {
+					position: absolute;
+					inset: 0;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="bristol-archidex-campaign">
+			<div class="bac-top-band">
+				<div class="bac-hero-inner container">
+					<section class="bac-hero">
+						<div class="bac-hero-grid">
+							<div>
+								<header class="bac-header">
+									<img
+										class="bristol-logo"
+										src="lp-assets/bristol_logo.png"
+										alt="Bristol"
+									/>
+									<img
+										class="archidex-logo"
+										src="lp-assets/archidex_logo.png"
+										alt="ARCHIDEX International Architecture, Interior Design and Building Exhibition Malaysia"
+									/>
+								</header>
+
+								<div class="bac-hero-copy">
+									<h1 class="bac-title">
+										Experience the future<br />
+										of workplace design<br />
+										with <span class="bac-green">Bristol</span> at<br />
+										<span class="bac-pink">ARCHIDEX 2026.</span>
+									</h1>
+
+									<ul class="bac-bullets">
+										<li>Explore our newest range of furniture</li>
+										<li>
+											Experience first-hand the quality and comfort of our
+											ergonomic designs
+										</li>
+										<li>
+											Speak with our specialists to see the latest advancements
+											in shaping comfort and aesthetics
+										</li>
+									</ul>
+								</div>
+							</div>
+
+							<div class="bac-hero-art" aria-hidden="true">
+								<img src="lp-assets/TopBanner.png" alt="" />
+							</div>
+						</div>
+					</section>
+				</div>
+				<div class="bac-top-inner container">
+					<section class="bac-event-row" aria-label="Event details">
+						<div class="bac-event">
+							<img class="bac-event-icon" src="lp-assets/calendar.png" alt="" />
+							<div class="bac-event-text">29 July - 1 August 2026</div>
+						</div>
+
+						<div class="v-divider"></div>
+						<div class="bac-event">
+							<img class="bac-event-icon" src="lp-assets/time.png" alt="" />
+							<div class="bac-event-text">10:00AM - 7:00PM</div>
+						</div>
+						<div class="v-divider"></div>
+						<div class="bac-event">
+							<img class="bac-event-icon" src="lp-assets/location.png" alt="" />
+							<div class="bac-event-text">
+								MITEC, Kuala Lumpur Hall
+								6&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;Booth 6E121
+							</div>
+						</div>
+					</section>
+
+					<div class="bac-register">
+						<a
+							class="bac-button"
+							href="https://docs.google.com/forms/d/e/1FAIpQLSfneIWarNyIMv7HK26cHTuYWuwC54nsNzuVsHx0QS0iHYJREw/viewform"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Click to Register</a
+						>
+					</div>
+				</div>
+			</div>
+
+			<div class="bac-body container">
+				<section class="bac-video">
+					<div class="bac-play" aria-hidden="true"></div>
+					<a
+						class="bac-video-link"
+						href="https://example.com/bristol-video"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Watch Bristol campaign video"
+					></a>
+				</section>
+
+				<div class="spacer"></div>
+
+				<section class="bac-industries">
+					<h2 class="bac-section-title">Trusted Across Diverse Industries</h2>
+					<div class="bac-industry-grid">
+						<div class="bac-industry">
+							<img src="lp-assets/IT.png" alt="" />
+							<span>IT</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/finance.png" alt="" />
+							<span>Finance</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/oil_and_gas.png" alt="" />
+							<span>Oil &amp; Gas</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/hospital.png" alt="" />
+							<span>Hospital &amp; Pharmaceutical</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/public_sector.png" alt="" />
+							<span>Public Sector</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/food.png" alt="" />
+							<span>Food &amp; Beverage</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/telco.png" alt="" />
+							<span>Telco</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/hotel.png" alt="" />
+							<span>Hotel</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/education.png" alt="" />
+							<span>Education</span>
+						</div>
+						<div class="bac-industry">
+							<img src="lp-assets/wellness.png" alt="" />
+							<span>Wellness</span>
+						</div>
+					</div>
+				</section>
+
+				<div class="spacer"></div>
+
+				<section class="bac-why">
+					<div class="bac-why-left">
+						<h2>Why Choose Bristol?</h2>
+						<p>
+							With strong industry experience and a dependable network of
+							regional operations including Indonesia, Thailand, Singapore,
+							Bristol delivers efficient and quality workspace furniture with
+							end-to-end services. Proudly made in Malaysia, our comprehensive
+							solutions &ndash; from space planning to product selection,
+							delivery to installation &ndash; make creating your ideal
+							workspace simple and seamless.
+						</p>
+
+						<div class="bac-feature-grid">
+							<div class="bac-feature">
+								<img src="lp-assets/apac.png" alt="" />
+								<span>Warehouses &amp;<br />offices <b>across APAC</b></span>
+							</div>
+							<div class="bac-feature">
+								<img src="lp-assets/end-to-end.png" alt="" />
+								<span><b>End-to-end</b><br />furniture solutions</span>
+							</div>
+							<div class="bac-feature">
+								<img src="lp-assets/local.png" alt="" />
+								<span
+									>Locally sourced and<br />produced in <b>Malaysia</b></span
+								>
+							</div>
+							<div class="bac-feature">
+								<img src="lp-assets/40years.png" alt="" />
+								<span><b>40+ years</b><br />of expertise</span>
+							</div>
+						</div>
+
+						<div class="bac-explore">
+							<a
+								class="bac-button bac-button-visit"
+								href="https://example.com/bristol-explore"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Visit Us</a
+							>
+						</div>
+					</div>
+
+					<div class="bac-building">
+						<img src="lp-assets/bristol_building.png" alt="Bristol building" />
+					</div>
+				</section>
+
+				<div class="spacer"></div>
+
+				<section class="bac-solutions">
+					<h2 class="bac-section-title">Our Solutions</h2>
+					<div class="bac-solutions-grid">
+						<article class="bac-card">
+							<div class="bac-card-media">
+								<img src="lp-assets/pic1.png" alt="Seating" />
+								<div class="bac-card-title">Seating</div>
+							</div>
+							<div class="bac-card-copy">
+								<div>&bull; Ergonomic office chairs</div>
+								<div>&bull; Benches</div>
+								<div>&bull; Stacking chairs</div>
+							</div>
+						</article>
+
+						<article class="bac-card">
+							<div class="bac-card-media">
+								<img src="lp-assets/pic2.png" alt="Desks" />
+								<div class="bac-card-title">Desks</div>
+							</div>
+							<div class="bac-card-copy">
+								<div>&bull; Executive tables</div>
+								<div>&bull; Height adjustable desks</div>
+								<div>&bull; Meeting tables</div>
+							</div>
+						</article>
+
+						<article class="bac-card">
+							<div class="bac-card-media">
+								<img src="lp-assets/pic3.png" alt="Storage" />
+								<div class="bac-card-title">Storage</div>
+							</div>
+							<div class="bac-card-copy">
+								<div>&bull; Cabinets</div>
+								<div>&bull; Pedestals</div>
+								<div>&bull; Credenzas</div>
+							</div>
+						</article>
+
+						<article class="bac-card">
+							<div class="bac-card-media">
+								<img src="lp-assets/pic4.png" alt="Accessories" />
+								<div class="bac-card-title">Accessories</div>
+							</div>
+							<div class="bac-card-copy">
+								<div>&bull; Monitor arm</div>
+								<div>&bull; Desktop organizer</div>
+								<div>&bull; Panels</div>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<div class="spacer"></div>
+
+				<section class="bac-cta">
+					<div class="bac-cta-copy">
+						<h2 class="bac-cta-title">
+							Building Better<br />
+							Workspaces,<br />
+							<strong>Together</strong>
+						</h2>
+						<p>
+							Visit <span class="bac-green">Bristol</span> at
+							<strong>ARCHIDEX 2026</strong> and discover premium ergonomic
+							workspace furniture that combines modern engineering, functional
+							comfort and timeless design, delivering tailored solutions for
+							every business.
+						</p>
+						<a
+							class="bac-button bac-cta-button"
+							href="https://example.com/bristol-contact"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Register Now</a
+						>
+					</div>
+					<div class="bac-cta-art">
+						<img
+							src="lp-assets/pic5.png"
+							alt="Bristol collaborative workspace"
+						/>
+					</div>
+				</section>
+
+				<div class="bac-signoff">
+					Let us transform your office with sustainably durable furniture that
+					fosters a welcoming and productive working environment
+				</div>
+
+				<footer class="bac-socials">
+					<a
+						href="https://bristolfurniture.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Bristol website"
+						><img src="lp-assets/website.png" alt=""
+					/></a>
+					<a
+						href="https://www.facebook.com/BristolFurniture/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Bristol Facebook"
+						><img src="lp-assets/fb.png" alt=""
+					/></a>
+					<a
+						href="https://www.instagram.com/bristolfurniture/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Bristol Instagram"
+						><img src="lp-assets/insta.png" alt=""
+					/></a>
+					<a
+						href="https://www.tiktok.com/@bristol_furniture"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Bristol TikTok"
+						><img src="lp-assets/tt.png" alt=""
+					/></a>
+					<a
+						href="https://www.linkedin.com/company/bristolfurniture/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Bristol LinkedIn"
+						><img src="lp-assets/in.png" alt=""
+					/></a>
+					<a
+						href="https://www.youtube.com/user/bristoltech"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Bristol YouTube"
+						><img src="lp-assets/yt.png" alt=""
+					/></a>
+				</footer>
+			</div>
+		</div>
+	</body>
+</html>
