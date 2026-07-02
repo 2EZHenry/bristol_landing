@@ -60,14 +60,13 @@
 			body {
 				margin: 0;
 				padding: 0;
-				box-sizing: border-box;
 			}
 
-			.bristol-logo {
+			.bristol-archidex-campaign .bristol-logo {
 				width: 120px !important;
 			}
 
-			.archidex-logo {
+			.bristol-archidex-campaign .archidex-logo {
 				height: 40px !important;
 			}
 
@@ -111,17 +110,26 @@
 					#ffffff;
 			}
 
-			.container {
+			.bristol-archidex-campaign .container {
 				width: min(100%, 1400px);
 			}
 
-			.spacer {
+			.bristol-archidex-campaign .spacer {
 				padding: 40px 0;
+			}
+			.bristol-archidex-campaign .spacer-md {
+				padding: 30px 0;
+			}
+			.bristol-archidex-campaign .spacer-sm {
+				padding: 20px 0;
+			}
+			.bristol-archidex-campaign .spacer-xs {
+				padding: 10px 0;
 			}
 
 			.bristol-archidex-campaign .container {
 				margin: 0 auto;
-				padding: 0 18px 40px;
+				padding: 0 18px;
 			}
 
 			.bristol-archidex-campaign .bac-hero-inner.container {
@@ -138,6 +146,100 @@
 				align-items: flex-end;
 				gap: 18px;
 				margin-bottom: 18px;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-nav {
+				position: fixed;
+				left: 50%;
+				z-index: 999;
+				gap: 18px;
+				width: 100%;
+				padding: 12px 18px;
+				border-bottom: 1px solid rgba(72, 84, 95, 0.14);
+				background: rgba(255, 255, 255, 0.92);
+				box-shadow: 0 14px 36px rgba(72, 84, 95, 0.15);
+				backdrop-filter: blur(14px);
+				-webkit-backdrop-filter: blur(14px);
+				transform: translate(-50%, -140%);
+				opacity: 0;
+				pointer-events: none;
+				transition: transform 240ms ease, opacity 240ms ease;
+			}
+			.bristol-archidex-campaign .bac-sticky-nav-container {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-nav.is-visible {
+				transform: translate(-50%, 0);
+				opacity: 1;
+				pointer-events: auto;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-branding {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				min-width: 0;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-branding img {
+				display: block;
+				object-fit: contain;
+				flex: 0 0 auto;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-branding .bristol-logo {
+				width: 84px !important;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-branding .archidex-logo {
+				height: 28px !important;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-action {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				overflow: hidden;
+				isolation: isolate;
+				will-change: transform, box-shadow;
+				padding: 11px 24px;
+				border-radius: 999px;
+				background: var(--bac-pink);
+				color: #ffffff;
+				font-size: 18px;
+				font-weight: 600;
+				line-height: 1;
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+				white-space: nowrap;
+				box-shadow: 0 10px 22px rgba(236, 21, 133, 0.16),
+					inset 0 1px 0 rgba(255, 255, 255, 0.14);
+				transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+					filter 160ms ease, box-shadow 220ms ease, background-color 180ms ease;
+			}
+
+			.bristol-archidex-campaign .bac-sticky-action:hover,
+			.bristol-archidex-campaign .bac-sticky-action:focus-visible {
+				filter: brightness(1.01) saturate(1.01);
+				transform: translateY(-1px);
+				box-shadow: 0 14px 26px rgba(236, 21, 133, 0.18),
+					inset 0 1px 0 rgba(255, 255, 255, 0.2);
+			}
+
+			.bristol-archidex-campaign .bac-sticky-action:active {
+				transform: translateY(1px) scale(0.985);
+				box-shadow: 0 6px 14px rgba(236, 21, 133, 0.12),
+					inset 0 2px 4px rgba(0, 0, 0, 0.14),
+					inset 0 1px 0 rgba(255, 255, 255, 0.12);
+			}
+
+			.bristol-archidex-campaign .bac-sticky-action:focus-visible {
+				outline: 2px solid var(--bac-ink);
+				outline-offset: 3px;
 			}
 
 			.bristol-archidex-campaign .bac-hero {
@@ -207,13 +309,15 @@
 
 			.bristol-archidex-campaign .bac-hero-art {
 				position: relative;
+				height: 100%;
 			}
 
 			.bristol-archidex-campaign .bac-hero-art img {
 				position: absolute;
 				right: 0;
-				top: 0;
-				width: 120%;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 135%;
 				max-width: none;
 			}
 
@@ -263,19 +367,38 @@
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
-				padding: 6px 20px 10px 20px;
+				position: relative;
+				overflow: hidden;
+				isolation: isolate;
+				will-change: transform, box-shadow;
+				padding: 14px 24px;
 				border-radius: 8px;
 				border: 0;
 				background: var(--bac-green);
 				color: #ffffff;
 				font-size: 20px;
 				font-weight: 500;
+				line-height: 1;
 				text-transform: uppercase;
+				box-shadow: 0 10px 22px rgba(138, 198, 63, 0.15),
+					inset 0 1px 0 rgba(255, 255, 255, 0.16);
+				transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+					filter 160ms ease, box-shadow 220ms ease, background-color 180ms ease;
 			}
 
 			.bristol-archidex-campaign .bac-button:hover,
 			.bristol-archidex-campaign .bac-button:focus-visible {
-				filter: brightness(0.96);
+				filter: brightness(1.01) saturate(1.01);
+				transform: translateY(-1px);
+				box-shadow: 0 14px 26px rgba(138, 198, 63, 0.18),
+					inset 0 1px 0 rgba(255, 255, 255, 0.22);
+			}
+
+			.bristol-archidex-campaign .bac-button:active {
+				transform: translateY(1px) scale(0.985);
+				box-shadow: 0 6px 14px rgba(138, 198, 63, 0.12),
+					inset 0 2px 4px rgba(0, 0, 0, 0.12),
+					inset 0 1px 0 rgba(255, 255, 255, 0.14);
 			}
 
 			.bristol-archidex-campaign .bac-button:focus-visible {
@@ -342,6 +465,13 @@
 				margin-bottom: 40px;
 			}
 
+			.bristol-archidex-campaign .bac-section-title--shuttle {
+				text-transform: none;
+			}
+			.bristol-archidex-campaign .bac-section-title--shuttle br {
+				display: none;
+			}
+
 			.bristol-archidex-campaign .bac-industry-grid {
 				display: grid;
 				grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -390,7 +520,6 @@
 			.bristol-archidex-campaign .bac-why {
 				display: grid;
 				grid-template-columns: 60% 40%;
-				gap: 16px;
 				align-items: center;
 				padding-top: 8px;
 			}
@@ -411,6 +540,10 @@
 				color: var(--bac-ink);
 				font-size: 16px;
 				line-height: 1.52;
+			}
+
+			.bristol-archidex-campaign .bac-why .intro br {
+				display: none;
 			}
 
 			.bristol-archidex-campaign .bac-feature-grid {
@@ -453,6 +586,7 @@
 				margin-top: 16px;
 			}
 			.bristol-archidex-campaign .bac-building {
+				position: relative;
 				align-self: stretch;
 				display: flex;
 				align-items: center;
@@ -490,6 +624,7 @@
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
+				transition: transform 320ms ease;
 			}
 
 			.bristol-archidex-campaign .bac-card-media::after {
@@ -515,13 +650,19 @@
 				font-weight: 500;
 				line-height: 0.95;
 				text-transform: uppercase;
-				text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+				text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 0, 0, 0.18);
 			}
 
 			.bristol-archidex-campaign .bac-card-copy {
 				padding: 12px 14px 14px;
 				color: var(--bac-ink);
 				font-size: 16px;
+				text-align: center;
+			}
+
+			.bristol-archidex-campaign .bac-card:hover .bac-card-media img,
+			.bristol-archidex-campaign .bac-card:focus-within .bac-card-media img {
+				transform: scale(1.06);
 			}
 
 			.bristol-archidex-campaign .bac-card-copy div {
@@ -557,7 +698,7 @@
 			}
 
 			.bristol-archidex-campaign .bac-cta-title {
-				margin: 0 0 14px;
+				margin: 0 0 30px;
 				font-size: 45px;
 				font-weight: 300;
 				line-height: 54px;
@@ -641,14 +782,243 @@
 				height: 40px;
 			}
 
-			@media (max-width: 760px) {
+			.bristol-archidex-campaign .bac-shuttle {
+				padding-top: 4px;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-div {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 28px;
+				align-items: stretch;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-card {
+				position: relative;
+				overflow: visible;
+				padding: 30px 40px;
+				border-radius: 34px;
+				background: linear-gradient(180deg, #57646e 0%, #535f69 100%);
+				box-shadow: 0 18px 34px rgba(56, 66, 73, 0.16);
+				color: #ffffff;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-card::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: 34px;
+				background: linear-gradient(
+					180deg,
+					rgba(255, 255, 255, 0.06) 0%,
+					rgba(255, 255, 255, 0) 24%
+				);
+				pointer-events: none;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-copy {
+				position: relative;
+				z-index: 1;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-title {
+				font-size: 28px;
+				font-weight: 500;
+				margin: 0;
+				margin-bottom: 8px;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-time {
+				margin-top: 2px;
+				font-size: 16px;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-list {
+				margin: 26px 0 0;
+				padding: 0 0 0 22px;
+				font-size: 16px;
+				font-weight: 300;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-list li {
+				margin-bottom: 6px;
+			}
+
+			.bristol-archidex-campaign .bac-shuttle-subtle {
+				display: inline-block;
+				font-size: 16px;
+				line-height: 1.2;
+				opacity: 0.95;
+			}
+
+			@media (max-width: 1140px) {
+				.bristol-archidex-campaign .bac-hero-art img {
+					top: 50%;
+					transform: translateY(-40%);
+				}
+				.bristol-archidex-campaign .bac-hero-grid {
+					grid-template-columns: 60% 40%;
+				}
+
+				.bristol-archidex-campaign .bac-title {
+					font-size: 40px;
+				}
+
+				.bristol-archidex-campaign .bac-card-title {
+					font-size: 26px;
+				}
+
+				.bristol-archidex-campaign .bac-cta-title {
+					font-size: 40px;
+					line-height: 1.05;
+				}
+
+				.bristol-archidex-campaign .bac-event-text {
+					font-size: 18px;
+				}
+
+				.bristol-archidex-campaign .bac-why-left {
+					padding-right: 0;
+				}
+
+				.bristol-archidex-campaign .bac-solutions-grid {
+					display: flex;
+					gap: 16px;
+					overflow-x: auto;
+					padding: 0 6px 10px;
+					margin: 0 -6px;
+					scroll-snap-type: x mandatory;
+					overscroll-behavior-x: contain;
+					touch-action: pan-x pan-y;
+					scrollbar-width: none;
+					-ms-overflow-style: none;
+					cursor: grab;
+				}
+
+				.bristol-archidex-campaign .bac-solutions-grid::-webkit-scrollbar {
+					display: none;
+				}
+
+				.bristol-archidex-campaign .bac-card {
+					flex: 0 0 min(82vw, 250px);
+					scroll-snap-align: center;
+					scroll-snap-stop: always;
+				}
+
+				.bristol-archidex-campaign .bac-card-media {
+					aspect-ratio: 0.95 / 1;
+				}
+
+				.bristol-archidex-campaign .bac-signoff {
+					margin: 20px 10% 40px;
+				}
+			}
+
+			@media (max-width: 900px) {
+				.bristol-archidex-campaign .spacer {
+					padding: 20px 0;
+				}
+
+				.bristol-archidex-campaign .bac-title {
+					font-size: 38px;
+				}
+
+				.bristol-archidex-campaign .bac-why {
+					display: flex;
+					flex-direction: column;
+					gap: 18px;
+				}
+
+				.bristol-archidex-campaign .bac-why-left {
+					padding-right: 0;
+					order: 2;
+				}
+				.bristol-archidex-campaign .bac-why-left h2 {
+					text-align: center;
+					font-size: 30px;
+				}
+
+				.bristol-archidex-campaign .bac-explore {
+					display: flex;
+					justify-content: center;
+				}
+
+				.bristol-archidex-campaign .bac-feature-grid {
+					padding-right: 0;
+				}
+
+				.bristol-archidex-campaign .bac-building {
+					margin: 0 20vw;
+				}
+
+				.bristol-archidex-campaign .bac-cta-copy p {
+					width: 70%;
+				}
+
+				.bristol-archidex-campaign .bac-building::after {
+					content: "";
+					position: absolute;
+					left: 0;
+					right: 0;
+					bottom: 0;
+					height: 110px;
+					background: linear-gradient(
+						180deg,
+						rgba(255, 255, 255, 0) 0%,
+						#ffffff 100%
+					);
+					pointer-events: none;
+				}
+			}
+
+			@media (max-width: 768px) {
+				.bristol-archidex-campaign .spacer-sm {
+					padding: 12px 0;
+				}
+
+				.bristol-archidex-campaign .bac-top-band {
+					width: 100%;
+					background: white;
+				}
+
+				.bristol-archidex-campaign .bristol-logo {
+					width: 80px !important;
+				}
+
+				.bristol-archidex-campaign .archidex-logo {
+					height: 30px !important;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-nav {
+					padding: 12px 12px 12px 0;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-branding {
+					gap: 10px;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-branding .bristol-logo {
+					width: 60px !important;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-branding .archidex-logo {
+					height: 22px !important;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-action {
+					padding: 9px 12px;
+					font-size: 14px;
+					letter-spacing: 0.03em;
+				}
+
 				.bristol-archidex-campaign .container {
-					padding: 20px 14px 34px;
+					padding: 0 20px;
 				}
 
 				.bristol-archidex-campaign .bac-hero-inner.container {
-					padding: 20px 14px 0;
+					padding: 0 20px;
 				}
+
 				.bristol-archidex-campaign .bac-header {
 					gap: 12px;
 				}
@@ -689,6 +1059,11 @@
 				.bristol-archidex-campaign .bac-event-row {
 					grid-template-columns: 1fr;
 					gap: 8px;
+					margin: 0;
+				}
+
+				.bristol-archidex-campaign .bac-bullets {
+					width: 100%;
 				}
 
 				.bristol-archidex-campaign .bac-event {
@@ -700,7 +1075,7 @@
 				}
 
 				.bristol-archidex-campaign .bac-event-text {
-					font-size: 1.18rem;
+					font-size: 16px;
 				}
 
 				.bristol-archidex-campaign .bac-video {
@@ -716,24 +1091,17 @@
 					display: none;
 				}
 
-				.bristol-archidex-campaign .bac-feature-grid,
-				.bristol-archidex-campaign .bac-solutions-grid {
+				.bristol-archidex-campaign .bac-feature-grid {
 					grid-template-columns: 1fr 1fr;
+				}
+
+				.bristol-archidex-campaign .bac-building {
+					margin: 0 15vw;
 				}
 
 				.bristol-archidex-campaign .bac-building img {
 					width: 100%;
 					margin-left: 0;
-				}
-
-				.bristol-archidex-campaign .bac-cta-copy {
-					width: 100%;
-					padding: 28px 22px 24px;
-					background: linear-gradient(
-						180deg,
-						rgba(246, 248, 243, 0.98) 0%,
-						rgba(246, 248, 243, 0.9) 100%
-					);
 				}
 
 				.bristol-archidex-campaign .bac-cta-title {
@@ -744,11 +1112,323 @@
 					position: absolute;
 					inset: 0;
 				}
+
+				.bristol-archidex-campaign .bac-hero-art {
+					position: relative;
+					overflow: hidden;
+					min-height: 50vw;
+				}
+				.bristol-archidex-campaign .bac-hero-art::before {
+					content: "";
+					position: absolute;
+					left: 0;
+					right: 0;
+					top: 0;
+					height: 30vw;
+					background: linear-gradient(
+						180deg,
+						white 0%,
+						rgba(255, 255, 255, 0) 100%
+					);
+					z-index: 1;
+					pointer-events: none;
+				}
+
+				.bristol-archidex-campaign .bac-hero-art img {
+					position: absolute;
+					right: 0;
+					top: 80px; /* pushes the image up */
+					width: 100%;
+					max-width: none;
+					z-index: 0;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-div {
+					grid-template-columns: 1fr;
+					gap: 16px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-card {
+					min-height: 0;
+					padding: 26px 24px 24px;
+					border-radius: 26px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-title {
+					font-size: 26px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-time {
+					font-size: 18px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-list {
+					margin-top: 20px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-subtle {
+					font-size: 16px;
+				}
+				.bristol-archidex-campaign .bac-signoff {
+					margin: 20px 20px 40px;
+				}
+
+				.bristol-archidex-campaign .bac-socials {
+					padding-bottom: 60px;
+				}
+			}
+
+			@media (max-width: 600px) {
+				.bristol-archidex-campaign .spacer {
+					padding: 24px 0;
+				}
+				.bristol-archidex-campaign .spacer-sm {
+					padding: 10px 0;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-branding .archidex-logo {
+					display: none;
+				}
+
+				.bristol-archidex-campaign .bac-event {
+					padding: 0;
+				}
+				.bristol-archidex-campaign .bac-event-row {
+					flex-direction: column;
+					align-items: flex-start;
+					margin-bottom: 16px;
+				}
+				.bristol-archidex-campaign .bac-event-icon {
+					width: 28px;
+					height: 28px;
+					flex: 0 0 28px;
+				}
+
+				.bristol-archidex-campaign .bac-hero-art {
+					position: relative;
+					overflow: hidden;
+					min-height: 50vw;
+				}
+
+				.bristol-archidex-campaign .bac-hero-art::before {
+					content: "";
+					position: absolute;
+					left: 0;
+					right: 0;
+					top: 0;
+					height: 30vw;
+					background: linear-gradient(
+						180deg,
+						white 0%,
+						rgba(255, 255, 255, 0) 100%
+					);
+					z-index: 1;
+					pointer-events: none;
+				}
+
+				.bristol-archidex-campaign .bac-hero-art img {
+					position: absolute;
+					right: 0;
+					top: 50px; /* pushes the image up */
+					width: 100%;
+					max-width: none;
+					z-index: 0;
+				}
+
+				.bristol-archidex-campaign .bac-button {
+					width: 250px;
+					font-size: 18px;
+					padding: 15px;
+				}
+
+				.bristol-archidex-campaign .bac-cta-button {
+					width: 250px;
+					margin: 0 auto;
+				}
+
+				.bristol-archidex-campaign .v-divider {
+					display: none;
+				}
+
+				.bristol-archidex-campaign .container {
+					padding-left: 20px;
+					padding-right: 20px;
+					padding-bottom: 0;
+					padding-top: 0;
+				}
+
+				.bristol-archidex-campaign .bac-hero-inner .container {
+					padding-left: 20px;
+					padding-right: 20px;
+					padding-bottom: 0;
+				}
+
+				.bristol-archidex-campaign .bac-title {
+					font-size: 2.35rem;
+					letter-spacing: -1px;
+					word-spacing: 4px;
+				}
+
+				.bristol-archidex-campaign .bac-industry-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.bristol-archidex-campaign .bac-feature-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.bristol-archidex-campaign .bac-why {
+					display: flex;
+					flex-direction: column;
+					gap: 18px;
+				}
+
+				.bristol-archidex-campaign .bac-why-left {
+					padding-right: 0;
+					order: 2;
+				}
+
+				.bristol-archidex-campaign .bac-why h2 {
+					margin: 0 0 12px;
+					font-size: 30px;
+					text-align: center;
+				}
+				.bristol-archidex-campaign .bac-why p {
+					margin-bottom: 16px;
+				}
+
+				.bristol-archidex-campaign .bac-why .intro br {
+					display: block;
+				}
+
+				.bristol-archidex-campaign .bac-feature-grid {
+					gap: 16px;
+					margin: 18px 0 16px;
+					padding-right: 0;
+				}
+
+				.bristol-archidex-campaign .bac-building {
+					order: 1;
+					width: 100%;
+					margin: 0;
+				}
+
+				.bristol-archidex-campaign .bac-feature {
+					gap: 20px;
+					box-shadow: 0 5px 10px rgba(72, 84, 95, 0.12);
+				}
+
+				.bristol-archidex-campaign .bac-feature span {
+					font-size: 18px;
+				}
+
+				.bristol-archidex-campaign .bac-section-title {
+					margin-bottom: 20px;
+				}
+
+				.bristol-archidex-campaign .bac-card-title {
+					font-size: 24px;
+				}
+
+				.bristol-archidex-campaign .bac-cta-copy {
+					width: 100%;
+					padding: 28px 22px 24px;
+					background: linear-gradient(
+						180deg,
+						rgba(246, 248, 243, 0.98) 0%,
+						rgba(246, 248, 243, 0.98) 30%,
+						rgba(246, 248, 243, 0.355) 100%
+					);
+				}
+
+				.bristol-archidex-campaign .bac-cta-copy p {
+					width: 100%;
+				}
+
+				.bristol-archidex-campaign .bac-event-text {
+					font-size: 1.05rem;
+				}
+
+				.bristol-archidex-campaign .bac-cta-title {
+					font-size: 30px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-title {
+					font-size: 24px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-time {
+					font-size: 16px;
+				}
+
+				.bristol-archidex-campaign .bac-signoff {
+					margin: 8px 0 30px;
+					font-size: 20px;
+				}
+				.bristol-archidex-campaign .bac-socials {
+					padding-bottom: 30px;
+				}
+			}
+
+			@media (max-width: 480px) {
+				.bristol-archidex-campaign .bac-sticky-nav {
+					width: calc(100% - 12px);
+					padding: 8px 10px;
+					gap: 8px;
+				}
+
+				.bristol-archidex-campaign .bac-sticky-action {
+					padding: 8px 12px;
+					font-size: 14px;
+				}
+
+				.bristol-archidex-campaign .bac-title {
+					font-size: 30px;
+					margin-top: 16px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-card {
+					padding: 22px 18px 20px;
+					border-radius: 22px;
+				}
+
+				.bristol-archidex-campaign .bac-shuttle-list {
+					font-size: 16px;
+				}
+
+				.bristol-archidex-campaign .bac-section-title--shuttle br {
+					display: block;
+				}
 			}
 		</style>
 	</head>
 	<body>
 		<div class="bristol-archidex-campaign">
+			<nav class="bac-sticky-nav" aria-label="Quick actions">
+				<div class="bac-sticky-nav-container container">
+					<div class="bac-sticky-branding" aria-label="Bristol and ARCHIDEX">
+						<img
+							class="bristol-logo"
+							src="lp-assets/bristol_logo.png"
+							alt="Bristol"
+						/>
+						<img
+							class="archidex-logo"
+							src="lp-assets/archidex_logo.png"
+							alt="ARCHIDEX International Architecture, Interior Design and Building Exhibition Malaysia"
+						/>
+					</div>
+					<a
+						class="bac-sticky-action"
+						href="https://docs.google.com/forms/d/e/1FAIpQLSfneIWarNyIMv7HK26cHTuYWuwC54nsNzuVsHx0QS0iHYJREw/viewform"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Register Now
+					</a>
+				</div>
+			</nav>
+
 			<div class="bac-top-band">
 				<div class="bac-hero-inner container">
 					<section class="bac-hero">
@@ -829,6 +1509,8 @@
 				</div>
 			</div>
 
+			<div class="spacer-sm"></div>
+
 			<div class="bac-body container">
 				<section class="bac-video">
 					<div class="bac-play" aria-hidden="true"></div>
@@ -894,14 +1576,14 @@
 				<section class="bac-why">
 					<div class="bac-why-left">
 						<h2>Why Choose Bristol?</h2>
-						<p>
+						<p class="intro">
 							With strong industry experience and a dependable network of
 							regional operations including Indonesia, Thailand, Singapore,
 							Bristol delivers efficient and quality workspace furniture with
-							end-to-end services. Proudly made in Malaysia, our comprehensive
-							solutions &ndash; from space planning to product selection,
-							delivery to installation &ndash; make creating your ideal
-							workspace simple and seamless.
+							end-to-end services. <br /><br />Proudly made in Malaysia, our
+							comprehensive solutions &ndash; from space planning to product
+							selection, delivery to installation &ndash; make creating your
+							ideal workspace simple and seamless.
 						</p>
 
 						<div class="bac-feature-grid">
@@ -928,7 +1610,7 @@
 						<div class="bac-explore">
 							<a
 								class="bac-button bac-button-visit"
-								href="https://example.com/bristol-explore"
+								href="https://docs.google.com/forms/d/e/1FAIpQLSfneIWarNyIMv7HK26cHTuYWuwC54nsNzuVsHx0QS0iHYJREw/viewform"
 								target="_blank"
 								rel="noopener noreferrer"
 								>Visit Us</a
@@ -952,9 +1634,9 @@
 								<div class="bac-card-title">Seating</div>
 							</div>
 							<div class="bac-card-copy">
-								<div>&bull; Ergonomic office chairs</div>
-								<div>&bull; Benches</div>
-								<div>&bull; Stacking chairs</div>
+								<div>Ergonomic office chairs</div>
+								<div>Benches</div>
+								<div>Stacking chairs</div>
 							</div>
 						</article>
 
@@ -964,9 +1646,9 @@
 								<div class="bac-card-title">Desks</div>
 							</div>
 							<div class="bac-card-copy">
-								<div>&bull; Executive tables</div>
-								<div>&bull; Height adjustable desks</div>
-								<div>&bull; Meeting tables</div>
+								<div>Executive tables</div>
+								<div>Height adjustable desks</div>
+								<div>Meeting tables</div>
 							</div>
 						</article>
 
@@ -976,9 +1658,9 @@
 								<div class="bac-card-title">Storage</div>
 							</div>
 							<div class="bac-card-copy">
-								<div>&bull; Cabinets</div>
-								<div>&bull; Pedestals</div>
-								<div>&bull; Credenzas</div>
+								<div>Cabinets</div>
+								<div>Pedestals</div>
+								<div>Credenzas</div>
 							</div>
 						</article>
 
@@ -988,9 +1670,9 @@
 								<div class="bac-card-title">Accessories</div>
 							</div>
 							<div class="bac-card-copy">
-								<div>&bull; Monitor arm</div>
-								<div>&bull; Desktop organizer</div>
-								<div>&bull; Panels</div>
+								<div>Monitor arm</div>
+								<div>Desktop organisers</div>
+								<div>Panels</div>
 							</div>
 						</article>
 					</div>
@@ -1014,7 +1696,7 @@
 						</p>
 						<a
 							class="bac-button bac-cta-button"
-							href="https://example.com/bristol-contact"
+							href="https://docs.google.com/forms/d/e/1FAIpQLSfneIWarNyIMv7HK26cHTuYWuwC54nsNzuVsHx0QS0iHYJREw/viewform"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -1028,6 +1710,55 @@
 						/>
 					</div>
 				</section>
+
+				<div class="spacer"></div>
+
+				<section class="bac-shuttle">
+					<h2 class="bac-section-title bac-section-title--shuttle">
+						FREE 2-way shuttle <br />services at <br />ARCHIDEX 2026
+					</h2>
+
+					<div class="bac-shuttle-div">
+						<article class="bac-shuttle-card bac-shuttle-left">
+							<div class="bac-shuttle-copy">
+								<h3 class="bac-shuttle-title">15 minutes interval</h3>
+								<div class="bac-shuttle-time">8.00am &ndash; 8.30pm</div>
+								<ul class="bac-shuttle-list">
+									<li>KL Sentral (Departure Hall KL City Air Terminal)</li>
+									<li>
+										Sunway Putra Mall (Bus Stop of Main Lobby, Jalan Putra - In
+										front of CHAGEE)
+									</li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="bac-shuttle-card bac-shuttle-right">
+							<div class="bac-shuttle-copy">
+								<h3 class="bac-shuttle-title">30 minutes interval</h3>
+								<div class="bac-shuttle-time">
+									7.30am &ndash; 10.30am
+									<span class="bac-shuttle-subtle">(Morning)</span><br />
+									6.30pm &ndash; 8.30pm
+									<span class="bac-shuttle-subtle">(Evening)</span>
+								</div>
+								<ul class="bac-shuttle-list">
+									<li>Concorde Hotel Kuala Lumpur [Hotel Lobby]</li>
+									<li>
+										Four Points by Sheraton Kuala Lumpur, City Centre [Hotel
+										Lobby]
+									</li>
+									<li>
+										Renaissance Kuala Lumpur Hotel &amp; Convention Centre
+										[Hotel Lobby]
+									</li>
+								</ul>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<div class="spacer-xs"></div>
 
 				<div class="bac-signoff">
 					Let us transform your office with sustainably durable furniture that
@@ -1080,5 +1811,180 @@
 				</footer>
 			</div>
 		</div>
+
+		<script>
+			(() => {
+				const nav = document.querySelector(".bac-sticky-nav");
+				if (!nav) return;
+
+				const threshold = 400;
+				let ticking = false;
+				let isVisible = false;
+
+				const updateNav = () => {
+					ticking = false;
+					const shouldShow = window.scrollY >= threshold;
+					if (shouldShow === isVisible) return;
+					isVisible = shouldShow;
+					nav.classList.toggle("is-visible", shouldShow);
+				};
+
+				const onScroll = () => {
+					if (ticking) return;
+					ticking = true;
+					window.requestAnimationFrame(updateNav);
+				};
+
+				window.addEventListener("scroll", onScroll, { passive: true });
+				updateNav();
+			})();
+
+			(() => {
+				const grid = document.querySelector(".bac-solutions-grid");
+				if (!grid) return;
+
+				const mobileQuery = window.matchMedia("(max-width: 1140px)");
+				const originalCards = Array.from(grid.children).map((node) =>
+					node.cloneNode(true)
+				);
+
+				let isActive = false;
+				let isAdjusting = false;
+				let isDragging = false;
+				let dragStartX = 0;
+				let dragStartScrollLeft = 0;
+				let dragPointerId = null;
+
+				const getSetWidth = () => {
+					const middleStart = grid.children[originalCards.length];
+					return middleStart ? middleStart.offsetLeft : 0;
+				};
+
+				const restoreGrid = () => {
+					grid.innerHTML = "";
+					originalCards.forEach((card) => {
+						grid.appendChild(card.cloneNode(true));
+					});
+					grid.style.scrollBehavior = "";
+					grid.scrollLeft = 0;
+				};
+
+				const buildCarousel = () => {
+					grid.innerHTML = "";
+					const fragment = document.createDocumentFragment();
+
+					for (let loop = 0; loop < 3; loop += 1) {
+						originalCards.forEach((card) => {
+							fragment.appendChild(card.cloneNode(true));
+						});
+					}
+
+					grid.appendChild(fragment);
+				};
+
+				const normalizeScroll = () => {
+					if (!isActive || isAdjusting) return;
+
+					const setWidth = getSetWidth();
+					if (!setWidth) return;
+
+					const current = grid.scrollLeft;
+
+					if (current <= 2) {
+						isAdjusting = true;
+						grid.scrollLeft = current + setWidth;
+						window.requestAnimationFrame(() => {
+							isAdjusting = false;
+						});
+					} else if (current >= setWidth * 2 - 2) {
+						isAdjusting = true;
+						grid.scrollLeft = current - setWidth;
+						window.requestAnimationFrame(() => {
+							isAdjusting = false;
+						});
+					}
+				};
+
+				const onScroll = () => {
+					window.requestAnimationFrame(normalizeScroll);
+				};
+
+				const onPointerDown = (event) => {
+					if (!isActive || event.pointerType !== "mouse") return;
+					isDragging = true;
+					dragPointerId = event.pointerId;
+					dragStartX = event.clientX;
+					dragStartScrollLeft = grid.scrollLeft;
+					grid.setPointerCapture(event.pointerId);
+					grid.style.cursor = "grabbing";
+					grid.style.userSelect = "none";
+				};
+
+				const onPointerMove = (event) => {
+					if (!isActive || !isDragging || event.pointerId !== dragPointerId)
+						return;
+					const deltaX = event.clientX - dragStartX;
+					grid.scrollLeft = dragStartScrollLeft - deltaX;
+				};
+
+				const stopDragging = (event) => {
+					if (!isDragging || event.pointerId !== dragPointerId) return;
+					isDragging = false;
+					dragPointerId = null;
+					grid.style.cursor = "";
+					grid.style.userSelect = "";
+					if (grid.hasPointerCapture(event.pointerId)) {
+						grid.releasePointerCapture(event.pointerId);
+					}
+				};
+
+				const activate = () => {
+					if (isActive) return;
+					isActive = true;
+					buildCarousel();
+					grid.addEventListener("scroll", onScroll, { passive: true });
+					grid.addEventListener("pointerdown", onPointerDown);
+					grid.addEventListener("pointermove", onPointerMove);
+					grid.addEventListener("pointerup", stopDragging);
+					grid.addEventListener("pointercancel", stopDragging);
+
+					window.requestAnimationFrame(() => {
+						grid.scrollLeft = getSetWidth();
+					});
+				};
+
+				const deactivate = () => {
+					if (!isActive) return;
+					isActive = false;
+					isAdjusting = false;
+					isDragging = false;
+					dragPointerId = null;
+					grid.removeEventListener("scroll", onScroll);
+					grid.removeEventListener("pointerdown", onPointerDown);
+					grid.removeEventListener("pointermove", onPointerMove);
+					grid.removeEventListener("pointerup", stopDragging);
+					grid.removeEventListener("pointercancel", stopDragging);
+					grid.style.cursor = "";
+					grid.style.userSelect = "";
+					restoreGrid();
+				};
+
+				const sync = () => {
+					if (mobileQuery.matches) {
+						activate();
+					} else {
+						deactivate();
+					}
+				};
+
+				if (typeof mobileQuery.addEventListener === "function") {
+					mobileQuery.addEventListener("change", sync);
+				} else if (typeof mobileQuery.addListener === "function") {
+					mobileQuery.addListener(sync);
+				}
+
+				sync();
+			})();
+		</script>
 	</body>
 </html>
